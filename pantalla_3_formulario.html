@@ -186,13 +186,13 @@
     <!-- Resumen de especialidad seleccionada (Heurística 3: Control del Usuario - Fecha y Hora primero) -->
     <div class="summary-appointment-card" data-heuristic="Control y Libertad (H3)">
       <div>
-        <span class="wf-badge wf-badge-dark" id="badgeResumenTurno" style="margin-bottom: 10px;">Turno Preseleccionado</span>
+        <span class="wf-badge wf-badge-dark" id="badgeResumenTurno" style="margin-bottom: 10px;">Turno elegido</span>
         <div class="summary-datetime-row">
           <span class="wf-icon-circle" style="background: var(--verde-principal); color: #ffffff; border-color: var(--verde-principal);" aria-hidden="true">
             <svg class="wf-svg-icon" style="width: 22px; height: 22px;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </span>
           <div>
-            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--verde-principal); letter-spacing: 0.5px;">Fecha y Horario del Turno</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--verde-principal); letter-spacing: 0.2px;">Fecha y horario del turno</div>
             <h2 id="resumenFechaHoraCabecera" class="summary-datetime-text" style="margin: 0;">Jue 26 Nov — 14:00 hs</h2>
           </div>
         </div>
@@ -210,7 +210,7 @@
       <div class="wf-icon-circle-lg" style="margin: 0 auto 16px; background: var(--verde-principal); color: #ffffff; border-color: var(--verde-oscuro);" aria-hidden="true">
         <svg class="wf-svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <span class="wf-badge wf-badge-dark" style="margin-bottom: 10px;">Reserva Confirmada</span>
+      <span class="wf-badge wf-badge-dark" style="margin-bottom: 10px;">¡Turno confirmado!</span>
       <h2 style="font-size: 20px; font-weight: 800; color: var(--verde-oscuro); margin-bottom: 8px;">¡Listo, José! Tu turno quedó confirmado</h2>
       <p id="resumenTurnoConfirmado" style="font-size: 13px; color: var(--wf-gray-700); max-width: 500px; margin: 0 auto 20px; line-height: 1.5;"></p>
       <div class="success-actions" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
@@ -239,30 +239,33 @@
         </p>
       </section>
 
-      <!-- ==================== 3. CONSENTIMIENTO DIGITAL OBLIGATORIO (Lectura clara + Errores Inline) ==================== -->
+      <!-- ==================== 3. ACOMPAÑAMIENTO Y CONSENTIMIENTO (Lectura cercana + Errores Inline) ==================== -->
       <section class="wf-consent-box" style="background: var(--verde-fondo-suave); border-color: var(--verde-principal); padding: 20px 24px;" id="bloqueConsentimiento" data-gestalt="Región Común (Borde Punteado)" data-heuristic="Ayuda y Documentación (H10)">
         
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
-          <span class="wf-badge wf-badge-dark">Consentimiento Digital Obligatorio</span>
-          <span style="font-size: 13px; font-weight: 700; color: var(--verde-oscuro);">Atención en Práctica Clínica Supervisada</span>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+          <span class="wf-badge" style="background: var(--acento-calido-suave); color: var(--acento-calido-texto); border-color: var(--acento-calido-borde); display: inline-flex; align-items: center; gap: 5px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--acento-calido);" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Cómo te atendemos
+          </span>
+          <span style="font-size: 14px; font-weight: 800; color: var(--verde-oscuro);">Antes de confirmar, te contamos cómo te atendemos</span>
         </div>
 
         <details class="consent-accordion" style="margin-bottom: 14px; font-size: 12px; color: var(--wf-gray-700);">
-          <summary style="font-size: 12px; font-weight: 700; color: var(--verde-oscuro); cursor: pointer; user-select: none;">Ver cómo funciona la Práctica Supervisada ▾</summary>
+          <summary style="font-size: 12px; font-weight: 700; color: var(--verde-oscuro); cursor: pointer; user-select: none;">Ver más sobre el equipo de atención PPS ▾</summary>
           <div style="margin-top: 8px; padding: 12px 14px; background: var(--wf-surface); border: 1px solid var(--verde-borde); border-radius: var(--radius-sm); line-height: 1.55;">
             <ul class="consent-list" style="margin: 0; padding-left: 18px;">
-              <li style="margin-bottom: 4px;"><strong>Atención acompañada:</strong> Un estudiante avanzado de Salud realiza la entrevista y revisión inicial, siempre acompañado por un docente médico matriculado.</li>
-              <li style="margin-bottom: 4px;"><strong>Uso académico anónimo:</strong> Tu consulta suma horas prácticas reales cuidando en todo momento tu privacidad y datos personales.</li>
-              <li><strong>Vos elegís en todo momento:</strong> Podés pedir que te atienda directamente el profesional médico titular cuando quieras.</li>
+              <li style="margin-bottom: 4px;"><strong>Atención acompañada:</strong> Un estudiante avanzado de Salud realiza la charla y revisión inicial, siempre acompañado por un docente médico matriculado.</li>
+              <li style="margin-bottom: 4px;"><strong>Privacidad cuidada:</strong> Tu consulta ayuda a formar futuros profesionales cuidando en todo momento tu privacidad y datos personales.</li>
+              <li><strong>Vos elegís en todo momento:</strong> Si preferís hablar directamente con el profesional médico titular, podés pedirlo cuando quieras.</li>
             </ul>
           </div>
         </details>
 
         <!-- Checkbox Consentimiento Obligatorio + Error Inline Adyacente -->
         <div class="checkbox-row-box" id="rowCheckConsentimiento">
-          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--wf-gray-900); cursor: pointer;">
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 700; color: var(--wf-gray-900); cursor: pointer;">
             <input type="checkbox" id="checkConsentimiento" name="consentimiento" style="margin-top: 2px;" onchange="limpiarErrorConsentimiento()">
-            <span>Acepto participar de la práctica clínica supervisada institucional (Obligatorio).</span>
+            <span>Entiendo que me va a atender un estudiante avanzado de Salud bajo la supervisión directa de un médico docente.</span>
           </label>
           <div class="wf-inline-error" id="errorConsentimiento" role="alert">
             <svg class="wf-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: #dc2626;">
@@ -270,15 +273,15 @@
               <line x1="12" y1="8" x2="12" y2="12"/>
               <line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
-            <span>Debés aceptar el Consentimiento Digital Obligatorio para poder confirmar el turno.</span>
+            <span>Por favor marcá la casilla de arriba para confirmar que sabés cómo funciona el equipo docente.</span>
           </div>
         </div>
 
         <!-- Checkbox Ayuno + Error Inline Adyacente -->
         <div class="checkbox-row-box" id="rowCheckAyuno" style="margin-bottom: 0;">
-          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--wf-gray-800); cursor: pointer;">
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--wf-gray-800); cursor: pointer;">
             <input type="checkbox" id="checkAyuno" name="ayuno" style="margin-top: 2px;" onchange="limpiarErrorAyuno()">
-            <span>Confirmo contar con 8 horas de ayuno previo (solo necesario si pediste Apto Físico o análisis).</span>
+            <span>Confirmo que voy con 8 horas de ayuno (solo necesario si pediste Apto Físico o análisis).</span>
           </label>
           <div class="wf-inline-error" id="errorAyuno" role="alert">
             <svg class="wf-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: #dc2626;">
@@ -286,7 +289,7 @@
               <line x1="12" y1="8" x2="12" y2="12"/>
               <line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
-            <span>Como seleccionaste "Apto físico", debés confirmar que asistirás con 8 horas de ayuno previo.</span>
+            <span>Como elegiste "Apto físico", recordá confirmar que vas con 8 horas de ayuno.</span>
           </div>
         </div>
 
@@ -481,7 +484,7 @@
         fecha: diaSeleccionado,
         hora: horaSeleccionada,
         motivo: motivoTexto,
-        estado: 'PENDIENTE'
+        estado: 'Confirmado'
       };
 
       // Persistencia real en localStorage (unlam_turnos_pendientes)
@@ -493,7 +496,7 @@
         fecha: 'Jue 26 Nov',
         hora: '10:00 hs',
         motivo: 'Control preventivo anual',
-        estado: 'PENDIENTE'
+        estado: 'Confirmado'
       };
 
       let turnos = [];
@@ -523,7 +526,7 @@
       if (headerPaso2) headerPaso2.style.display = 'none';
       const badgeResumen = document.getElementById('badgeResumenTurno');
       if (badgeResumen) {
-        badgeResumen.textContent = 'Turno Confirmado';
+        badgeResumen.textContent = '¡Turno confirmado!';
         badgeResumen.style.background = 'var(--verde-principal)';
         badgeResumen.style.color = '#ffffff';
         badgeResumen.style.borderColor = 'var(--verde-principal)';

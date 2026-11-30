@@ -137,8 +137,8 @@
       transition: height 0.35s ease;
     }
     .vbar-fill-pps {
-      background: linear-gradient(180deg, #00875A 0%, #065F46 100%);
-      border: 1px solid #065F46;
+      background: linear-gradient(180deg, #236B4E 0%, #164A35 100%);
+      border: 1px solid #164A35;
       border-bottom: none;
     }
     .vbar-fill-graduado {
@@ -186,11 +186,10 @@
       margin: 12px 0 6px;
     }
     .kpi-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--verde-principal);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.1px;
       margin-bottom: 6px;
     }
     .kpi-desc {
@@ -319,7 +318,7 @@
       </div>
       <h1 style="font-size: 23px; font-weight: 800; letter-spacing: -0.5px; color: var(--verde-oscuro); margin-bottom: 4px;">Estadísticas de Atención y Tiempos de Espera</h1>
       <p style="font-size: 13px; color: var(--wf-gray-600);">
-        Mirá cuántos días se espera según la modalidad que elijas y cómo crece la atención gratuita en el campus.
+        Conocé cuántos días suele tardar cada modalidad y cómo crece la atención gratuita en nuestro campus.
       </p>
     </div>
 
@@ -342,7 +341,7 @@
           <strong>¿Cuántos días esperás para conseguir turno?</strong>
           Con <strong>Práctica Supervisada (PPS)</strong> te atendés en <strong>1 o 2 días</strong>, frente a <strong>9 a 14 días</strong> con Profesional Graduado.
         </div>
-        <span class="wf-badge wf-badge-dark">Escala uniforme: Hasta 15 días</span>
+        <span class="wf-badge wf-badge-dark">Comparativa sobre 15 días</span>
       </div>
 
       <!-- Selector segmentado de modalidad (Heurística 7: Flexibilidad y Heurística 8: Diseño Minimalista) -->
@@ -361,8 +360,8 @@
           <h2 id="tituloGraficoMod" style="font-size: 15px; font-weight: 800;">Práctica Supervisada (PPS)</h2>
           <span class="wf-badge wf-badge-dark" id="badgeGraficoMod" style="font-size: 11px;">1 a 2 días</span>
         </div>
-        <p id="subtituloGraficoMod" style="font-size: 11px; color: var(--wf-gray-600); margin-bottom: 14px;">
-          Días de espera promedio por especialidad (valores enteros sobre escala uniforme de hasta 15 días)
+        <p id="subtituloGraficoMod" style="font-size: 12px; color: var(--wf-gray-600); margin-bottom: 14px;">
+          Cuántos días esperás en promedio según cada especialidad (comparado sobre 15 días)
         </p>
 
         <div class="vchart-wrapper">
@@ -418,9 +417,9 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
           <div>
             <h2 style="font-size: 15px; font-weight: 800;">Cantidad Total de Turnos Atendidos por Mes</h2>
-            <p style="font-size: 11px; color: var(--wf-gray-600);">Evolución de consultas realizadas en el campus durante el 2do Cuatrimestre 2026 (valores enteros).</p>
+            <p style="font-size: 12px; color: var(--wf-gray-600);">Cómo crecieron las consultas gratuitas en el campus durante el 2do Cuatrimestre 2026.</p>
           </div>
-          <span class="wf-badge wf-badge-dark">Escala: 0 a 500 turnos</span>
+          <span class="wf-badge wf-badge-dark">Consultas del cuatrimestre</span>
         </div>
 
         <div class="vchart-wrapper" style="max-width: 720px; margin: 20px auto 0;">
@@ -555,7 +554,7 @@
         titulo.textContent = 'Profesional Graduado (Médico de Planta)';
         badge.textContent = '9 a 14 días';
         badge.className = 'wf-badge wf-badge-outline';
-        subtitulo.textContent = 'Días de espera promedio por especialidad con profesional de planta (valores enteros)';
+        subtitulo.textContent = 'Cuántos días esperás en promedio con un profesional de planta';
 
         b1.className = 'vbar-fill vbar-fill-graduado';
         b1.style.height = '60%';
@@ -582,7 +581,7 @@
         titulo.textContent = 'Práctica Supervisada (PPS)';
         badge.textContent = '1 a 2 días';
         badge.className = 'wf-badge wf-badge-dark';
-        subtitulo.textContent = 'Días de espera promedio por especialidad en consultorios formativos (valores enteros)';
+        subtitulo.textContent = 'Cuántos días esperás en promedio en consultorios acompañados PPS';
 
         b1.className = 'vbar-fill vbar-fill-pps';
         b1.style.height = '7%';

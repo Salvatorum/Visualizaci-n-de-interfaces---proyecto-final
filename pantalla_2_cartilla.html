@@ -43,13 +43,16 @@
 
     .filter-footer-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr minmax(290px, 1.25fr) minmax(130px, 0.65fr);
       gap: 20px;
       align-items: end;
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px dashed var(--verde-borde);
       font-size: 12px;
+    }
+    #selectModalidad {
+      min-width: 290px;
     }
     .filter-footer-status {
       grid-column: span 2;
@@ -75,6 +78,10 @@
       }
       .filter-footer-status {
         grid-column: span 1;
+      }
+      #selectModalidad {
+        min-width: 0;
+        width: 100%;
       }
     }
 
@@ -360,7 +367,7 @@
         <div class="filter-col-divider">
           <label class="wf-label filter-label-icon" for="selectEspecialidad">
             <svg class="wf-svg-icon-sm" style="color: var(--verde-principal);" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
-            <span>1. Especialidad Médica</span>
+            <span>Especialidad</span>
           </label>
           <select id="selectEspecialidad" class="wf-select" onchange="aplicarFiltros(true)">
             <option value="">-- Seleccionar especialidad --</option>
@@ -376,10 +383,10 @@
         <div class="filter-col-divider">
           <label class="wf-label filter-label-icon" for="selectPractica">
             <svg class="wf-svg-icon-sm" style="color: var(--verde-principal);" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-            <span>2. Tipo de Práctica</span>
+            <span>Tipo de consulta</span>
           </label>
           <select id="selectPractica" class="wf-select" onchange="aplicarFiltros(false)">
-            <option value="todas">Todas las prácticas</option>
+            <option value="todas">Todas las consultas</option>
           </select>
         </div>
 
@@ -387,7 +394,7 @@
         <div class="filter-col-divider">
           <label class="wf-label filter-label-icon" for="selectFecha">
             <svg class="wf-svg-icon-sm" style="color: var(--verde-principal);" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>3. Fecha</span>
+            <span>Fecha</span>
           </label>
           <select id="selectFecha" class="wf-select" onchange="aplicarFiltros(false)">
             <option value="todas" selected>Todas las fechas disponibles</option>
@@ -401,7 +408,7 @@
         <div class="filter-col-divider">
           <label class="wf-label filter-label-icon" for="selectOrdenCartilla">
             <svg class="wf-svg-icon-sm" style="color: var(--verde-principal);" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="9" y2="18"/></svg>
-            <span>4. Ordenar por</span>
+            <span>Ordenar por</span>
           </label>
           <select id="selectOrdenCartilla" class="wf-select" onchange="aplicarFiltros(false)">
             <option value="cronologico" selected>Más próximo (Fecha/Hora)</option>
@@ -511,14 +518,14 @@
                 <div class="card-datetime-hour">10:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — General</div>
             <div class="card-location">Box 1 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dr. R. Gómez + 2 alumnos avanzados.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Dr. R. Gómez (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=1&mod=pps&dia=Mi%C3%A9%2025%20Nov&hora=10%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -539,14 +546,14 @@
                 <div class="card-datetime-hour">14:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Odontología — Preventiva</div>
             <div class="card-location">Box 2 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dra. M. Benítez + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Dra. M. Benítez (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=odontologia&box=2&mod=pps&dia=Jue%2026%20Nov&hora=14%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -567,14 +574,14 @@
                 <div class="card-datetime-hour">09:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Oftalmología — Agudeza Visual</div>
             <div class="card-location">Box 3 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dr. F. Rossi + 1 practicante avanzado.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Dr. F. Rossi (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=oftalmologia&box=3&mod=pps&dia=Vie%2027%20Nov&hora=09%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -595,14 +602,14 @@
                 <div class="card-datetime-hour">15:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Nutrición — Antropometría</div>
             <div class="card-location">Box 4 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Lic. C. Morales + 2 alumnas de Nutrición.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Lic. C. Morales (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=nutricion&box=4&mod=pps&dia=Jue%2026%20Nov&hora=15%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -623,14 +630,14 @@
                 <div class="card-datetime-hour">11:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Kinesiología — Postura</div>
             <div class="card-location">Box 5 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Lic. G. López + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Lic. G. López (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=kinesiologia&box=5&mod=pps&dia=Vie%2027%20Nov&hora=11%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -651,14 +658,14 @@
                 <div class="card-datetime-hour">16:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — Aptos</div>
             <div class="card-location">Box 6 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dra. A. Vega + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Dra. A. Vega (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=6&mod=pps&dia=Mi%C3%A9%2025%20Nov&hora=16%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -679,14 +686,14 @@
                 <div class="card-datetime-hour">11:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — General</div>
             <div class="card-location">Box 7 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dr. E. Castro + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Dr. E. Castro (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=7&mod=pps&dia=Jue%2026%20Nov&hora=11%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -707,14 +714,14 @@
                 <div class="card-datetime-hour">16:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Odontología — Profilaxis</div>
             <div class="card-location">Box 8 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dr. S. Díaz + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Dr. S. Díaz (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=odontologia&box=8&mod=pps&dia=Vie%2027%20Nov&hora=16%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -735,14 +742,14 @@
                 <div class="card-datetime-hour">14:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — Triage</div>
             <div class="card-location">Box 9 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dra. L. Romero + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Dra. L. Romero (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=9&mod=pps&dia=Mi%C3%A9%2025%20Nov&hora=14%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -763,14 +770,14 @@
                 <div class="card-datetime-hour">09:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Odontología — Diagnóstico</div>
             <div class="card-location">Box 10 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dra. P. Navarro + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Dra. P. Navarro (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=odontologia&box=10&mod=pps&dia=Mi%C3%A9%2025%20Nov&hora=09%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -791,14 +798,14 @@
                 <div class="card-datetime-hour">16:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Nutrición — Deportiva</div>
             <div class="card-location">Box 11 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Lic. M. Suárez + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Lic. M. Suárez (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=nutricion&box=11&mod=pps&dia=Jue%2026%20Nov&hora=16%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -819,14 +826,14 @@
                 <div class="card-datetime-hour">14:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Kinesiología — Ergonomía</div>
             <div class="card-location">Box 12 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Lic. F. Herrera + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Lic. F. Herrera (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=kinesiologia&box=12&mod=pps&dia=Vie%2027%20Nov&hora=14%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -847,14 +854,14 @@
                 <div class="card-datetime-hour">15:00 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — Demanda Espontánea</div>
             <div class="card-location">Box 4 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dra. S. Méndez + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo de la Dra. S. Méndez (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=4&mod=pps&dia=Vie%2027%20Nov&hora=15%3A00%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -875,14 +882,14 @@
                 <div class="card-datetime-hour">16:30 hs</div>
               </div>
             </div>
-            <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+            <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
           </div>
           <div class="card-line-1">
             <div class="card-title">Clínica Médica — Prevención</div>
             <div class="card-location">Box 8 • PB Salud</div>
           </div>
           <div class="card-line-2">
-            <strong>Práctica PPS:</strong> Supervisa Dr. H. Blanco + 2 practicantes.
+            <strong>Equipo de atención:</strong> Te recibe el equipo del Dr. H. Blanco (estudiantes avanzados + docente).
           </div>
           <div class="card-line-4">
             <a href="pantalla_3_formulario.html?esp=clinica&box=8&mod=pps&dia=Jue%2026%20Nov&hora=16%3A30%20hs" class="wf-btn wf-btn-primary wf-btn-block">
@@ -1087,9 +1094,9 @@
                   <div class="card-datetime-hour">${horaCard}</div>
                 </div>
               </div>
-              <span class="wf-badge wf-badge-dark" style="font-size: 9px;">Disponible</span>
+              <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Horario libre</span>
             `;
-            line2.innerHTML = `<strong>Práctica PPS:</strong> Supervisa ${doctor} + practicantes avanzados.`;
+            line2.innerHTML = `<strong>Equipo de atención:</strong> Te recibe el equipo de ${doctor} (estudiantes avanzados + docente).`;
           }
 
           linkBtn.href = "pantalla_3_formulario.html?esp=" + cardEsp + "&box=" + boxNum + "&mod=" + mod + "&dia=" + encodeURIComponent(diaCard) + "&hora=" + encodeURIComponent(horaCard);

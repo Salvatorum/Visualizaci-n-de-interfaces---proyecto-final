@@ -81,6 +81,9 @@
       display: none;
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
       background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(2px);
       z-index: 1000;
@@ -96,6 +99,9 @@
       display: none;
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
       background-color: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(2px);
       z-index: 1000;
@@ -195,18 +201,12 @@
         padding-top: 10px;
       }
       .history-table td::before {
-        font-size: 10px;
+        content: attr(data-label);
+        font-size: 11px;
         font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.2px;
         color: var(--verde-principal);
       }
-      .history-table td:nth-of-type(1)::before { content: "Fecha y Hora"; }
-      .history-table td:nth-of-type(2)::before { content: "Especialidad y Ubicación"; }
-      .history-table td:nth-of-type(3)::before { content: "Modalidad de Atención"; }
-      .history-table td:nth-of-type(4)::before { content: "Motivo Registrado"; }
-      .history-table td:nth-of-type(5)::before { content: "Estado"; }
-      .history-table td:nth-of-type(6)::before { content: "Acciones"; }
       .history-table td:nth-of-type(6) > div {
         width: 100%;
         justify-content: stretch !important;
@@ -299,12 +299,16 @@
           <span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">JP</span>
         </div>
         <div>
-          <div style="font-size: 17px; font-weight: 800; color: var(--verde-oscuro);">José Pérez</div>
-          <div style="font-size: 12.5px; color: var(--wf-gray-700); margin-top: 2px;">
-            Legajo: <strong>91.402</strong> • DNI: 40.812.390 • Ing. en Informática (DIIT)
+          <div style="font-size: 18px; font-weight: 800; color: var(--verde-oscuro);">José Pérez</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--wf-gray-800); margin-top: 2px;">
+            Estudiante de Ing. en Informática (DIIT)
           </div>
-          <div style="font-size: 11.5px; color: var(--verde-oscuro); margin-top: 3px; font-weight: 600;">
-            Cobertura declarada: Sin obra social / Atención gratuita en consultorios UNLaM.
+          <div style="font-size: 11.5px; color: var(--verde-oscuro); margin-top: 4px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--acento-calido); flex-shrink: 0;" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span>Tenés cobertura gratuita en todos los consultorios del campus</span>
+          </div>
+          <div style="font-size: 11px; color: var(--wf-gray-500); margin-top: 3px;">
+            Legajo 91.402 • DNI 40.812.390
           </div>
         </div>
       </div>
@@ -315,7 +319,7 @@
           <svg class="wf-svg-icon" style="width: 22px; height: 22px;" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
         <div>
-          <div style="font-size: 10px; font-weight: 800; color: var(--verde-principal); text-transform: uppercase; letter-spacing: 0.4px;">Tu aporte a la formación PPS</div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--verde-principal); letter-spacing: 0.1px;">Tu aporte a la formación PPS</div>
           <div style="font-size: 20px; font-weight: 900; color: var(--verde-oscuro); line-height: 1.15;">6 Horas Cátedra</div>
           <div style="font-size: 11px; color: var(--wf-gray-600);">Acreditadas a estudiantes de Salud en 3 turnos</div>
         </div>
@@ -404,10 +408,10 @@
         <table class="history-table">
           <thead>
             <tr>
-              <th>Fecha y Hora</th>
-              <th>Especialidad y Ubicación</th>
-              <th>Modalidad de Atención</th>
-              <th>Motivo Registrado</th>
+              <th>Cuándo</th>
+              <th>Consultorio</th>
+              <th>Equipo que te atiende</th>
+              <th>Para qué vas</th>
               <th>Estado</th>
               <th style="text-align: right;">Comprobante</th>
             </tr>
@@ -416,23 +420,23 @@
             
             <!-- Consulta 1 -->
             <tr>
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">18 Oct 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">10:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Odontología Preventiva</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 2 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dra. M. Benítez + 2 practicantes</div>
               </td>
-              <td>Control preventivo y limpieza bucal</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Control preventivo y limpieza bucal</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('18/10/2026', 'Odontología Preventiva', 'Dra. M. Benítez (Mat. 48.912)', 'Control preventivo anual bucodental')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -441,23 +445,23 @@
 
             <!-- Consulta 2 -->
             <tr>
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">02 Sep 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">14:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Clínica Médica</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 1 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dr. R. Gómez + 2 practicantes</div>
               </td>
-              <td>Apto físico deportivo / torneos UNLaM</td>
-              <td>
+              <td data-label="Para qué vas">Apto físico deportivo / torneos UNLaM</td>
+              <td data-label="Estado">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Apto Aprobado</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('02/09/2026', 'Clínica Médica', 'Dr. Roberto Gómez (Mat. 39.401)', 'Examen clínico para apto deportivo universitario')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -466,23 +470,23 @@
 
             <!-- Consulta 3 -->
             <tr>
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">22 Jun 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">09:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Oftalmología</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 3 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge wf-badge-outline" style="font-size: 10px;">Profesional Graduado</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dr. F. Rossi (Médico de Planta)</div>
               </td>
-              <td>Control de agudeza visual para lectura</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Control de agudeza visual para lectura</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('22/06/2026', 'Oftalmología', 'Dr. Fernando Rossi (Mat. 51.203)', 'Evaluación de agudeza visual y prescripción refractiva')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -492,23 +496,23 @@
             <!-- Filas extendidas (Caso extremo 15 atenciones para densidad de datos) -->
             <!-- Consulta 4 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">15 May 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">11:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Kinesiología y Postura</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 5 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Lic. G. López + 2 practicantes</div>
               </td>
-              <td>Dolor cervical postural por estudio en PC</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Dolor cervical postural por estudio en PC</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('15/05/2026', 'Kinesiología y Postura', 'Lic. Gonzalo López (Mat. 29.804)', 'Evaluación ergonómica y plan de reeducación postural')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -517,23 +521,23 @@
 
             <!-- Consulta 5 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">08 May 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">16:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Nutrición y Hábitos</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 4 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Lic. C. Morales + 1 practicante</div>
               </td>
-              <td>Plan nutricional y control calórico</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Plan nutricional y control calórico</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('08/05/2026', 'Nutrición y Hábitos', 'Lic. Cecilia Morales (Mat. 33.190)', 'Guía antropométrica y plan de hábitos saludables')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -542,23 +546,23 @@
 
             <!-- Consulta 6 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">24 Abr 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">10:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Clínica Médica</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 1 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dr. R. Gómez + 2 practicantes</div>
               </td>
-              <td>Cuadro gripal y constancia médica de reposo</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Cuadro gripal y constancia médica de reposo</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('24/04/2026', 'Clínica Médica', 'Dr. Roberto Gómez (Mat. 39.401)', 'Certificado médico de reposo y tratamiento sintomático')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -567,23 +571,23 @@
 
             <!-- Consulta 7 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">17 Abr 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">14:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Odontología Preventiva</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 2 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dra. M. Benítez + 2 practicantes</div>
               </td>
-              <td>Fluoración tópica y control de placa bacteriana</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Fluoración tópica y control de placa bacteriana</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('17/04/2026', 'Odontología Preventiva', 'Dra. Mariana Benítez (Mat. 48.912)', 'Topicación con flúor y profilaxis bucal')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -592,23 +596,23 @@
 
             <!-- Consulta 8 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">09 Abr 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">09:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Kinesiología y Postura</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 5 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Lic. G. López + 2 practicantes</div>
               </td>
-              <td>Ejercicios de descompresión lumbar y pautas activas</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Ejercicios de descompresión lumbar y pautas activas</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('09/04/2026', 'Kinesiología y Postura', 'Lic. Gonzalo López (Mat. 29.804)', 'Sesión de kinesioterapia motora y estiramiento activo')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -617,23 +621,23 @@
 
             <!-- Consulta 9 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">27 Mar 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">15:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Oftalmología</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 3 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge wf-badge-outline" style="font-size: 10px;">Profesional Graduado</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dr. F. Rossi (Médico de Planta)</div>
               </td>
-              <td>Fondo de ojos preventivo y presión ocular</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Fondo de ojos preventivo y presión ocular</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('27/03/2026', 'Oftalmología', 'Dr. Fernando Rossi (Mat. 51.203)', 'Fondo de ojo sin hallazgos patológicos, presión ocular normal')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -642,23 +646,23 @@
 
             <!-- Consulta 10 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">19 Mar 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">11:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Nutrición y Hábitos</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 4 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Lic. C. Morales + 1 practicante</div>
               </td>
-              <td>Composición corporal e hidratación en cursada</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Composición corporal e hidratación en cursada</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('19/03/2026', 'Nutrición y Hábitos', 'Lic. Cecilia Morales (Mat. 33.190)', 'Evaluación de composición corporal y cronograma nutricional')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -667,23 +671,23 @@
 
             <!-- Consulta 11 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">12 Mar 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">08:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Clínica Médica</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 1 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dr. R. Gómez + 2 practicantes</div>
               </td>
-              <td>Chequeo clínico de rutina previo a cursada</td>
-              <td>
+              <td data-label="Para qué vas">Chequeo clínico de rutina previo a cursada</td>
+              <td data-label="Estado">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Apto Aprobado</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('12/03/2026', 'Clínica Médica', 'Dr. Roberto Gómez (Mat. 39.401)', 'Examen clínico general e indicación de análisis de laboratorio')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -692,23 +696,23 @@
 
             <!-- Consulta 12 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">05 Mar 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">16:30 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Odontología Preventiva</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 2 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dra. M. Benítez + 2 practicantes</div>
               </td>
-              <td>Limpieza por ultrasonido y pulido coronario</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Limpieza por ultrasonido y pulido coronario</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('05/03/2026', 'Odontología Preventiva', 'Dra. Mariana Benítez (Mat. 48.912)', 'Limpieza de sarro y enseñanza de técnica de cepillado')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -717,23 +721,23 @@
 
             <!-- Consulta 13 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">20 Feb 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">10:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Kinesiología y Postura</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 5 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Lic. G. López + 2 practicantes</div>
               </td>
-              <td>Rehabilitación funcional por esguince leve</td>
-              <td>
+              <td data-label="Para qué vas">Rehabilitación funcional por esguince leve</td>
+              <td data-label="Estado">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Apto Aprobado</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('20/02/2026', 'Kinesiología y Postura', 'Lic. Gonzalo López (Mat. 29.804)', 'Alta de fisioterapia y reincorporación a actividad física')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -742,23 +746,23 @@
 
             <!-- Consulta 14 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">12 Feb 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">14:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Clínica Médica</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 6 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dra. P. Martínez + 2 practicantes</div>
               </td>
-              <td>Control de presión arterial y revisión médica</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Control de presión arterial y revisión médica</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('12/02/2026', 'Clínica Médica', 'Dra. Paula Martínez (Mat. 44.112)', 'Presión arterial normotensa (120/80) y constancia de control')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -767,23 +771,23 @@
 
             <!-- Consulta 15 -->
             <tr class="row-extensa" style="display: none;">
-              <td>
+              <td data-label="Cuándo">
                 <div style="font-weight: 700;">03 Feb 2026</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">09:00 hs</div>
               </td>
-              <td>
+              <td data-label="Consultorio">
                 <div style="font-weight: 700;">Odontología Preventiva</div>
                 <div style="font-size: 11px; color: var(--wf-gray-600);">Box 2 • Pabellón Salud</div>
               </td>
-              <td>
+              <td data-label="Equipo que te atiende">
                 <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 800; font-size: 10px;">Práctica PPS</span>
                 <div style="font-size: 10px; color: var(--wf-gray-600); margin-top: 2px;">Dra. M. Benítez + 2 practicantes</div>
               </td>
-              <td>Diagnóstico bucal preventivo de inicio de año</td>
-              <td>
-                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Completado</span>
+              <td data-label="Para qué vas">Diagnóstico bucal preventivo de inicio de año</td>
+              <td data-label="Estado">
+                <span class="wf-badge" style="background: var(--wf-primary-soft); color: var(--wf-primary-hover); border: 1px solid var(--wf-primary); font-weight: 700; font-size: 10px;">Realizada</span>
               </td>
-              <td style="text-align: right;">
+              <td data-label="Comprobante" style="text-align: right;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('03/02/2026', 'Odontología Preventiva', 'Dra. Mariana Benítez (Mat. 48.912)', 'Examen odontológico preventivo sin lesiones activas')">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Certificado
                 </button>
@@ -936,7 +940,7 @@
             <svg class="wf-svg-icon-sm" viewBox="0 0 24 24" style="color: var(--wf-primary); width: 14px; height: 14px;"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
             2. Distribución Interna de Consultorios (Planta Baja)
           </div>
-          <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Tu Box Asignado: <span id="mapaBoxNumeroTexto" style="color: #6ee7b7; font-weight: 800;">Box 1</span></span>
+          <span class="wf-badge wf-badge-dark" style="font-size: 10px;">Tu Box Asignado: <span id="mapaBoxNumeroTexto" style="color: var(--verde-oscuro); font-weight: 900;">Box 1</span></span>
         </div>
 
         <div style="font-size: 11px; color: var(--wf-gray-700); margin-bottom: 10px; background: var(--wf-primary-soft); padding: 6px 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--wf-primary);">
@@ -1078,7 +1082,7 @@
       fecha: 'Jue 26 Nov',
       hora: '10:00 hs',
       motivo: 'Control preventivo anual',
-      estado: 'PENDIENTE'
+      estado: 'Próximo'
     };
 
     function obtenerTurnosPendientes() {
@@ -1191,10 +1195,10 @@
           <table class="history-table">
             <thead>
               <tr>
-                <th>Fecha y Hora</th>
-                <th>Especialidad y Ubicación</th>
-                <th>Modalidad de Atención</th>
-                <th>Motivo Registrado</th>
+                <th>Cuándo</th>
+                <th>Consultorio</th>
+                <th>Equipo que te atiende</th>
+                <th>Para qué vas</th>
                 <th>Estado</th>
                 <th style="text-align: right;">Acciones</th>
               </tr>
@@ -1205,28 +1209,29 @@
       turnos.forEach(t => {
         const esPps = (t.modalidad && t.modalidad.includes('PPS')) || (!t.modalidad);
         const badgeModalidad = esPps
-          ? `<span class="wf-badge badge-icon-pill" style="background: var(--verde-fondo-suave); color: var(--verde-oscuro); border: 1px solid var(--verde-borde); font-weight: 800; font-size: 10px;">
+          ? `<span class="wf-badge badge-icon-pill" style="background: var(--verde-fondo-suave); color: var(--verde-oscuro); border: 1px solid var(--verde-borde); font-weight: 800; font-size: 10.5px;">
                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-               PRÁCTICA PPS
+               Práctica PPS
              </span>`
-          : `<span class="wf-badge wf-badge-outline badge-icon-pill" style="font-size: 10px;">
+          : `<span class="wf-badge wf-badge-outline badge-icon-pill" style="font-size: 10.5px;">
                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-               PROFESIONAL GRADUADO
+               Profesional graduado
              </span>`;
 
         const matchBox = (t.especialidad || '').match(/box\s*(\d+)/i);
         const boxNum = matchBox ? matchBox[1] : '1';
+        const estadoVisual = (!t.estado || ['PENDIENTE', 'CONFIRMADO', 'PRÓXIMO'].includes(t.estado.toUpperCase())) ? 'Próximo' : t.estado;
 
         html += `
           <tr>
-            <td>
+            <td data-label="Cuándo">
               <div style="font-weight: 800; color: var(--verde-oscuro); font-size: 13.5px; display: flex; align-items: center; gap: 5px;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--verde-principal);"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 <span>${t.fecha}</span>
               </div>
               <div style="font-size: 11.5px; font-weight: 700; color: var(--verde-principal); margin-left: 18px;">${t.hora}</div>
             </td>
-            <td>
+            <td data-label="Consultorio">
               <div style="font-weight: 700; font-size: 12.5px; color: var(--wf-gray-900);">${t.especialidad}</div>
               <div style="font-size: 11px; color: var(--wf-gray-600); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px;">
                 <span>Pabellón Salud • PB</span>
@@ -1235,18 +1240,18 @@
                 </button>
               </div>
             </td>
-            <td>
+            <td data-label="Equipo que te atiende">
               ${badgeModalidad}
               <div style="font-size: 10.5px; color: var(--wf-gray-600); margin-top: 3px;">${t.profesional}</div>
             </td>
-            <td style="font-size: 12px; color: var(--wf-gray-800);">${t.motivo || 'Control preventivo anual'}</td>
-            <td>
-              <span class="wf-badge badge-icon-pill" style="background: var(--verde-menta); color: var(--verde-oscuro); border: 1px solid var(--verde-borde); font-weight: 800; font-size: 10px;">
+            <td data-label="Para qué vas" style="font-size: 12px; color: var(--wf-gray-800);">${t.motivo || 'Control preventivo anual'}</td>
+            <td data-label="Estado">
+              <span class="wf-badge badge-icon-pill" style="background: var(--verde-menta); color: var(--verde-oscuro); border: 1px solid var(--verde-borde); font-weight: 800; font-size: 10.5px;">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                ${t.estado || 'PENDIENTE'}
+                ${estadoVisual}
               </span>
             </td>
-            <td style="text-align: right;">
+            <td data-label="Acciones" style="text-align: right;">
               <div style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
                 <button class="wf-btn wf-btn-secondary wf-btn-sm" onclick="abrirCertificado('${t.fecha} 2026', '${t.especialidad}', '${t.profesional}', '${t.motivo}')" title="Descargar comprobante de reserva">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Constancia
@@ -1395,11 +1400,11 @@
         const el = document.getElementById(`boxPlano-${i}`);
         if (!el) continue;
         if (i === bNum) {
-          el.style.background = '#00875A';
+          el.style.background = '#236B4E';
           el.style.color = '#ffffff';
-          el.style.border = '2px solid #065F46';
-          el.style.boxShadow = '0 3px 8px rgba(0, 135, 90, 0.4)';
-          el.innerHTML = `<strong>Box ${i}</strong><div style="background: #ffffff; color: #00875A; font-size: 8px; font-weight: 900; border-radius: 2px; padding: 1px 3px; margin-top: 1px;">TU TURNO</div>`;
+          el.style.border = '2px solid #164A35';
+          el.style.boxShadow = '0 3px 8px rgba(35, 107, 78, 0.35)';
+          el.innerHTML = `<strong>Box ${i}</strong><div style="background: #ffffff; color: #236B4E; font-size: 8px; font-weight: 900; border-radius: 2px; padding: 1px 3px; margin-top: 1px;">TU TURNO</div>`;
         } else {
           el.style.background = 'var(--wf-gray-100)';
           el.style.color = 'var(--wf-gray-700)';

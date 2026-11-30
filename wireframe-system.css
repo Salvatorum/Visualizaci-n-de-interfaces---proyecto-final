@@ -10,34 +10,40 @@
    ========================================================================== */
 
 :root {
-  /* Paleta Verde Institucional Unificada */
-  --verde-principal: #00875A;
-  --verde-oscuro: #065F46;
-  --verde-fondo-suave: #ECFDF5;
-  --verde-menta: #D1FAE5;
-  --verde-borde: #A7F3D0;
+  /* Paleta Verde Salvia y Arena Cálido Institucional */
+  --verde-principal: #236B4E;
+  --verde-oscuro: #164A35;
+  --verde-fondo-suave: #EEF3EF;
+  --verde-menta: #DFE8E2;
+  --verde-borde: #C2D4C8;
+
+  /* Acento cálido complementario (cercanía y acompañamiento) */
+  --acento-calido: #D97706;
+  --acento-calido-suave: #FEF3C7;
+  --acento-calido-borde: #FCD34D;
+  --acento-calido-texto: #78350F;
 
   /* Neutrales cálidos de soporte */
   --wf-white: #ffffff;
-  --wf-gray-50: #f8faf9;
-  --wf-gray-100: #f3f6f4;
-  --wf-gray-200: #e5ebe8;
-  --wf-gray-300: #d5ded9;
-  --wf-gray-400: #b8c4be;
-  --wf-gray-500: #7f8e86;
-  --wf-gray-600: #5c6b64;
-  --wf-gray-700: #3d4a44;
-  --wf-gray-800: #27322d;
+  --wf-gray-50: #faf9f6;
+  --wf-gray-100: #f3f4f1;
+  --wf-gray-200: #e5e7eb;
+  --wf-gray-300: #d5d9d6;
+  --wf-gray-400: #b5bdb8;
+  --wf-gray-500: #5f6d66;
+  --wf-gray-600: #4d5b54;
+  --wf-gray-700: #3c4842;
+  --wf-gray-800: #27312c;
   --wf-gray-900: #16201c;
   
   /* Semántica de Interfaz y Tokens */
-  --wf-bg: #f6faf8;
+  --wf-bg: #FAF9F6;
   --wf-surface: #ffffff;
-  --wf-border: #dce5e0;
-  --wf-border-strong: #c2d1c9;
-  --wf-divider: #dce5e0;
+  --wf-border: #dce2de;
+  --wf-border-strong: #c2d4c8;
+  --wf-divider: #dce2de;
   --wf-text-main: #16201c;
-  --wf-text-muted: #5c6b64;
+  --wf-text-muted: #55635c;
   --wf-primary: var(--verde-principal);
   --wf-primary-hover: var(--verde-oscuro);
   --wf-primary-soft: var(--verde-fondo-suave);
@@ -59,12 +65,12 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px rgba(6, 95, 70, 0.06);
-  --shadow-md: 0 4px 10px -1px rgba(6, 95, 70, 0.08);
-  --shadow-lg: 0 12px 24px -4px rgba(6, 95, 70, 0.14);
-  --shadow-accent-sm: 0 2px 6px rgba(0, 135, 90, 0.14);
-  --shadow-accent-md: 0 6px 14px -2px rgba(0, 135, 90, 0.18);
-  --shadow-accent-lg: 0 14px 28px -4px rgba(0, 135, 90, 0.22);
+  --shadow-sm: 0 1px 3px rgba(22, 74, 53, 0.06);
+  --shadow-md: 0 4px 10px -1px rgba(22, 74, 53, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(22, 74, 53, 0.14);
+  --shadow-accent-sm: 0 2px 6px rgba(35, 107, 78, 0.14);
+  --shadow-accent-md: 0 6px 14px -2px rgba(35, 107, 78, 0.18);
+  --shadow-accent-lg: 0 14px 28px -4px rgba(35, 107, 78, 0.22);
 }
 
 @font-face {
@@ -331,12 +337,11 @@ a.wf-btn-primary:hover {
    ========================================================================== */
 .wf-badge {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 3px 10px;
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.2px;
+  border-radius: 999px;
   border: 1px solid var(--wf-border-strong);
   background: var(--wf-gray-100);
   color: var(--wf-gray-800);
@@ -369,10 +374,8 @@ a.wf-btn-primary:hover {
 
 .wf-label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   color: var(--wf-gray-700);
   margin-bottom: 6px;
 }
@@ -567,6 +570,9 @@ a.wf-btn-primary:hover {
 .wf-modal-backdrop {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
   background-color: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(2px);
   display: flex;
@@ -774,8 +780,8 @@ a.wf-btn-primary:hover {
    ========================================================================== */
 .wf-footer {
   margin-top: var(--space-7);
-  background: var(--verde-fondo-suave);
-  border-top: 1px solid var(--verde-borde);
+  background: #FAF9F6;
+  border-top: 1px solid #E5E7EB;
   padding: 32px 0 24px;
 }
 
@@ -821,7 +827,7 @@ a.wf-btn-primary:hover {
 }
 
 .theory-highlight-heuristic {
-  box-shadow: 0 0 0 2px #059669 !important;
+  box-shadow: 0 0 0 2px #236B4E !important;
   position: relative;
 }
 .theory-highlight-heuristic::after {
@@ -829,7 +835,7 @@ a.wf-btn-primary:hover {
   position: absolute;
   top: -11px;
   left: 10px;
-  background: #059669;
+  background: #236B4E;
   color: white;
   font-size: 9px;
   font-weight: 800;
